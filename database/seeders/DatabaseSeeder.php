@@ -2,6 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Dosen;
+use App\Models\Mahasiswa;
+use App\Models\Matakuliah;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -14,9 +17,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+
         $this->call([
-            DosenSeeder::class,
-            RuanganSeeder::class,
+            ProdiSeeder::class,
+        ]);
+
+        Mahasiswa::factory(10)->create();
+        Dosen::factory(10)->create();
+        Matakuliah::factory(10)->create();
+
+        $this->call([
+            UserSeeder::class,
         ]);
     }
 }

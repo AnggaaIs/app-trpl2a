@@ -3,89 +3,72 @@
 namespace App\Http\Controllers;
 
 use App\Models\Dosen;
+use App\Models\Prodi;
 use Illuminate\Http\Request;
 
 class DosenController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $dosens = Dosen::latest()->paginate(5);
-        return view('dosen.dosen', compact('dosens'));
+
+        return view('admin.dosen.dosen', compact('dosens'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return view('dosen.create');
+        return view('admin.dosen.create', ['prodis' => Prodi::all()]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        $validatedData = $request->validate([
+        $validated = $request->validate([
             'nik' => 'required|unique:dosens',
             'nama' => 'required',
             'email' => 'required|email|unique:dosens',
             'no_telp' => 'required',
-            'prodi' => 'required',
+            'prodi_id' => 'required|exists:prodis,id',
             'alamat' => 'required',
         ]);
 
-        Dosen::create($validatedData);
+        Dosen::create($validated);
 
-        return redirect('/dosen');
+        return redirect()->route('admin.dosen.index');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Dosen $dosen)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(String $id)
+    public function edit(Dosen $dosen)
     {
-        return view('dosen.edit', [
-            'dosen' => Dosen::find($id)
+        return view('admin.dosen.edit', [
+            'dosen' => $dosen,
+            'prodis' => Prodi::all(),
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Dosen $dosen)
     {
-        $validatedData = $request->validate([
-            'nik' => 'required|unique:dosens,nik,' . $dosen->id,
+        $validated = $request->validate([
+            'nik' => 'required|unique:dosens,nik,'.$dosen->id,
             'nama' => 'required',
-            'email' => 'required|email|unique:dosens,email,' . $dosen->id,
+            'email' => 'required|email|unique:dosens,email,'.$dosen->id,
             'no_telp' => 'required',
-            'prodi' => 'required',
+            'prodi_id' => 'required|exists:prodis,id',
             'alamat' => 'required',
         ]);
 
-        Dosen::where('id', $dosen->id)->update($validatedData);
+        $dosen->update($validated);
 
-        return redirect('/dosen');
+        return redirect()->route('admin.dosen.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(String $id)
+    public function destroy(Dosen $dosen)
     {
-        Dosen::destroy($id);
-        return redirect('/dosen');
+        $dosen->delete();
+
+        return redirect()->route('admin.dosen.index');
     }
 }

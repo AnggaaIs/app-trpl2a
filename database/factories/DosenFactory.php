@@ -22,11 +22,7 @@ class DosenFactory extends Factory
             'nama' => $this->faker->name(),
             'email' => $this->faker->email(),
             'no_telp' => $this->faker->numerify('###########'),
-            'prodi' => $this->faker->randomElement([
-                'TRPL',
-                'MI',
-                'TEKOM'
-            ]),
+            'prodi_id' => rand(1, 3),
             'alamat' => $this->faker->address(),
         ];
     }

@@ -18,7 +18,9 @@ class ProdiFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'nama_prodi' => $this->faker->word(),
+            'jenjang_studi' => $this->faker->randomElement(['D4', 'D3']),
+            'keterangan' => $this->faker->sentence(),
         ];
     }
 }

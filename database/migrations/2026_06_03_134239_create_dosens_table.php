@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('nama', 255);
             $table->string('email', 255)->unique();
             $table->char('no_telp', 15);
-            $table->string('prodi', 255);
+            $table->foreignId('prodi_id');
             $table->string('alamat', 255);
             $table->timestamps();
         });

@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use Database\Factories\DosenFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Dosen extends Model
 {
-    /** @use HasFactory<\Database\Factories\DosenFactory> */
+    /** @use HasFactory<DosenFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -15,7 +17,12 @@ class Dosen extends Model
         'nama',
         'email',
         'no_telp',
-        'prodi',
-        'alamat'
+        'prodi_id',
+        'alamat',
     ];
+
+    public function prodi(): BelongsTo
+    {
+        return $this->belongsTo(Prodi::class);
+    }
 }

@@ -7,59 +7,58 @@ use Illuminate\Http\Request;
 
 class ProdiController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $prodis = Prodi::latest()->paginate(5);
+
+        return view('admin.prodi.prodi', compact('prodis'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('admin.prodi.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'nama_prodi' => ['required'],
+            'jenjang_studi' => ['required'],
+            'keterangan' => ['required'],
+        ]);
+
+        Prodi::create($validated);
+
+        return redirect()->route('admin.prodi.index');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Prodi $prodi)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Prodi $prodi)
     {
-        //
+        return view('admin.prodi.edit', compact('prodi'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Prodi $prodi)
     {
-        //
+        $validated = $request->validate([
+            'nama_prodi' => ['required'],
+            'jenjang_studi' => ['required'],
+            'keterangan' => ['required'],
+        ]);
+
+        $prodi->update($validated);
+
+        return redirect()->route('admin.prodi.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Prodi $prodi)
     {
-        //
+        $prodi->delete();
+
+        return redirect()->route('admin.prodi.index');
     }
 }

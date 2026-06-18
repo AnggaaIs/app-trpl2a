@@ -1,9 +1,22 @@
 @extends('layouts.main')
 
 @section('content')
-    <h1 class="mt-5">Sticky footer with fixed navbar</h1>
-    <p class="lead">Pin a footer to the bottom of the viewport in desktop browsers with this custom HTML and
-        CSS. A fixed navbar has been added with <code class="small">padding-top: 60px;</code> on the <code
-            class="small">main &gt; .container</code>.</p>
-    <p>Back to <a href="/docs/5.3/examples/sticky-footer/">the default sticky footer</a> minus the navbar.</p>
+    <div class="mt-5 text-center">
+        <h1 class="display-5 fw-bold">Sistem Informasi Akademik</h1>
+        <p class="lead text-muted">Jurusan Teknologi Informasi</p>
+
+        @auth
+            <div class="mt-4">
+                <p>Selamat datang, <strong>{{ auth()->user()->name }}</strong>!</p>
+                @if (auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.home') }}" class="btn btn-primary">Panel Admin</a>
+                @endif
+            </div>
+        @else
+            <div class="mt-4 d-flex justify-content-center gap-2">
+                <a href="{{ route('login') }}" class="btn btn-primary">Masuk</a>
+                <a href="{{ route('register') }}" class="btn btn-outline-primary">Daftar</a>
+            </div>
+        @endauth
+    </div>
 @endsection
